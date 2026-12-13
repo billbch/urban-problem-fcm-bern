@@ -58,32 +58,6 @@ def report_dict():
 
 
 # ------------------------------------------------------------------ helpers
-def fcm_graph(final: pd.Series | None, Wm: pd.DataFrame) -> str:
-    """Graphviz DOT of the map; node fill shows activation, edge colour shows sign."""
-    lines = ["digraph G {", 'rankdir=LR; bgcolor="transparent";',
-             'node [shape=ellipse style=filled fontname="Helvetica" fontsize=11];',
-             'edge [fontname="Helvetica" fontsize=9];']
-    for c in m.CONCEPTS:
-        if final is not None:
-            v = float(final[c])
-            r, g, b = (int(255 - v * (255 - 178)), int(255 - v * (255 - 24)), int(255 - v * (255 - 43)))
-            fill = f"#{r:02x}{g:02x}{b:02x}"
-            font = "white" if v > 0.6 else "black"
-            label = f"{m.LABELS[c]}\\n{v:.2f}"
-        else:
-            fill, font, label = "#eeeeee", "black", m.LABELS[c]
-        shape = "box" if c in m.INPUTS else ("doubleoctagon" if c == m.OUTPUT else "ellipse")
-        lines.append(f'"{c}" [label="{label}" fillcolor="{fill}" fontcolor="{font}" shape={shape}];')
-    for s in m.CONCEPTS:
-        for t in m.CONCEPTS:
-            w = float(Wm.loc[s, t])
-            if w:
-                col = "#2b8cbe" if w > 0 else "#d7301f"
-                lines.append(f'"{s}" -> "{t}" [label="{w:+.2f}" color="{col}" penwidth={0.5 + 3 * abs(w):.1f}];')
-    lines.append("}")
-    return "\n".join(lines)
-
-
 def score_card(a: dict):
     c1, c2, c3 = st.columns(3)
     c1.metric("Priority score", f"{100 * a['score']:.0f} / 100")
@@ -255,7 +229,6 @@ with tab_model:
 
     st.subheader("Current weight matrix (row → column)")
     st.dataframe(W().round(2), width="stretch")
-    st.graphviz_chart(fcm_graph(None, W()), width="stretch")
 
 # ------------------------------------------------------------------ ④ method
 with tab_method:
