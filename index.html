@@ -15,15 +15,17 @@
     <div id="root"></div>
     <script type="module">
       import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+      // Always fetch the current code: GitHub Pages lets browsers cache files for 10 minutes.
+      const v = "?v=" + Date.now();
       mount(
         {
           requirements: ["numpy", "pandas", "folium", "streamlit-folium"],
           entrypoint: "app.py",
           files: {
-            "app.py": { url: "./app.py" },
-            "fcm_model.py": { url: "./fcm_model.py" },
-            "context.py": { url: "./context.py" },
-            "expert_weights.csv": { url: "./expert_weights.csv" },
+            "app.py": { url: "./app.py" + v },
+            "fcm_model.py": { url: "./fcm_model.py" + v },
+            "context.py": { url: "./context.py" + v },
+            "expert_weights.csv": { url: "./expert_weights.csv" + v },
             "data/bern_osm.npz": { url: "./data/bern_osm.npz" },
           },
         },

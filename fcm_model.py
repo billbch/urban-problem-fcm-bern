@@ -259,10 +259,11 @@ def robustness(reports: dict, W: pd.DataFrame, noise: float = 0.10, n: int = 300
     mask = W.to_numpy() != 0
     rhos, same = [], pd.Series(0, index=names)
     for _ in range(n):
-        Wp = W.copy()
-        arr = Wp.to_numpy()
+        # Work on an explicit copy: with copy-on-write pandas (e.g. in the browser
+        # build) to_numpy() returns a read-only view.
+        arr = W.to_numpy(dtype=float, copy=True)
         arr[mask] = np.clip(arr[mask] + rng.uniform(-noise, noise, mask.sum()), -1, 1)
-        Wp.loc[:, :] = arr
+        Wp = pd.DataFrame(arr, index=W.index, columns=W.columns)
         s = pd.Series([priority(i, Wp, lam) for i in inputs], index=names)
         r = s.rank(ascending=False)
         rhos.append(base_rank.corr(r) if len(names) > 1 else 1.0)  # Pearson on ranks = Spearman
