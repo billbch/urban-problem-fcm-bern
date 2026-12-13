@@ -175,15 +175,6 @@ with tab_report:
                                "lat": ss.loc[0], "lon": ss.loc[1], "terms": terms})
             st.success(f"Added. Queue now has {len(ss.reports)} reports.")
 
-    st.subheader("How the map reasons about this report")
-    g1, g2 = st.columns([1.4, 1])
-    g1.graphviz_chart(fcm_graph(a["final"], W()), width="stretch")
-    with g2:
-        st.caption(f"Converged in {a['iterations']} iterations. Boxes = inputs (clamped), "
-                   "octagon = priority output. Darker = higher activation.")
-        traj = a["trajectory"].rename(columns=m.LABELS)
-        st.line_chart(traj, height=280)
-
 # ------------------------------------------------------------------ ② queue
 with tab_queue:
     if not ss.reports:
