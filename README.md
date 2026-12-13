@@ -34,7 +34,8 @@ Opens at http://localhost:8501.
 
 In `expert_weights.csv` add a column (e.g. `expert_lecturer`) and fill every row with one of:
 `none, very_weak, weak, moderately_weak, medium, moderately_strong, strong, very_strong`.
-The sign (+/−) is in the `sign` column. The app (tab ③) also accepts an uploaded CSV.
+The sign (+/−) is in the `sign` column. The app (tab ③) also accepts an uploaded CSV. Example with three experts (the team and two hypothetical experts):
+[`examples/expert_weights_example.csv`](examples/expert_weights_example.csv).
 
 ## Notes
 
