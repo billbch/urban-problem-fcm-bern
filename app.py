@@ -232,7 +232,8 @@ with tab_model:
             ss.elicitation, ss.edges = el, m.aggregate_weights(el)
             ss.W = m.weight_matrix(ss.edges)
             ss.uploaded = (up.name, up.size)
-            ss.weights_source = f"{up.name} ({len(m.expert_columns(el))} expert columns)"
+            cols = m.expert_columns(el)
+            ss.weights_source = f"{up.name} — {len(cols)} expert(s): {', '.join(cols)}"
             # The other tabs ran before this upload was read: run the page again so the
             # score, the queue and the graph all use the new weights.
             st.rerun()
@@ -245,7 +246,7 @@ with tab_model:
         ss.W = m.weight_matrix(ss.edges)
         ss.uploaded, ss.weights_source = None, None
         st.rerun()
-    st.info(f"Weights in use: **{ss.get('weights_source') or 'expert_weights.csv (team draft)'}**. "
+    st.info(f"Weights in use: **{ss.get('weights_source') or 'expert_weights.csv — 1 expert(s): team_draft'}**. "
             "They apply to every tab: new report, queue and robustness.")
     st.write("**Experts' ratings**")
     st.dataframe(ss.elicitation, hide_index=True, width="stretch")

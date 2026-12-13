@@ -88,7 +88,12 @@ META_COLS = {"source", "target", "sign", "rationale"}
 
 
 def load_elicitation(path=DEFAULT_WEIGHTS_CSV) -> pd.DataFrame:
-    df = pd.read_csv(path)
+    # sep=None sniffs the delimiter: Excel in Spanish/German/French locales saves ";".
+    df = pd.read_csv(path, sep=None, engine="python", encoding="utf-8-sig")
+    df.columns = [str(c).strip() for c in df.columns]
+    for c in df.columns:
+        if df[c].dtype == object:
+            df[c] = df[c].str.strip()
     missing = {"source", "target", "sign"} - set(df.columns)
     if missing:
         raise ValueError(f"Elicitation file is missing columns: {missing}")
