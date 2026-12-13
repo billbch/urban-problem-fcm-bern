@@ -12,7 +12,7 @@ Seminar of Urban Computing AS2026.
 
 | File | What it is |
 |---|---|
-| `fcm_model.py` | The model: linguistic terms (triangular fuzzy numbers), weight elicitation + aggregation, FCM inference, explanation, sensitivity analysis |
+| `fcm_model.py` | The model: linguistic input terms (triangular fuzzy numbers), weight elicitation (7-word scale, averaged over experts), FCM inference, explanation, sensitivity analysis |
 | `context.py` | Spatial context: OpenStreetMap features around a location → suggested *Population exposure* (fuzzy Sugeno rules) |
 | `expert_weights.csv` | Linguistic ratings of every causal link. **Add one column per expert**, then re-run |
 | `app.py` | Interactive interface (Streamlit) |

@@ -194,8 +194,9 @@ with tab_queue:
 with tab_model:
     st.subheader("Where the weights come from")
     st.markdown(
-        "Each expert rates every causal link with a **linguistic term**. Terms are triangular fuzzy "
-        "numbers; the experts' numbers are averaged and defuzzified with the centroid. "
+        "Each expert rates every causal link with a **linguistic term** on a 7-term scale. Each term "
+        "stands for one strength value (*weak* = 0.17, *medium* = 0.50, *strong* = 0.83, …); "
+        "the experts' values are averaged into the weight. "
         "Add one column per expert to `expert_weights.csv` (or upload it here) — "
         f"allowed terms: `{', '.join(m.WEIGHT_TERMS)}`.")
     up = st.file_uploader("Upload an elicitation CSV", type="csv")
@@ -209,7 +210,7 @@ with tab_model:
             st.error(str(exc))
     st.write("**Experts' ratings**")
     st.dataframe(ss.elicitation, hide_index=True, width="stretch")
-    st.write("**Aggregated weights** (disagreement = spread between experts' centroids)")
+    st.write("**Aggregated weights** (disagreement = highest minus lowest expert value)")
     st.dataframe(ss.edges.drop(columns=["rationale"]), hide_index=True, width="stretch")
 
     with st.expander("What-if: edit the weights by hand"):

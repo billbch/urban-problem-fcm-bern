@@ -92,14 +92,18 @@ The extreme cases give 88 (everything worst) and 12 (everything best), so the mo
 
 This is the question we expected most: *"Why is this weight 0.67 and not 0.5?"*
 
-**Answer:** the weights are not typed in as numbers. They are the result of a documented fuzzy procedure:
+**Answer:** the weights are not typed in as numbers. They come from a documented linguistic procedure:
 
 1. For every arrow in the map, an expert chooses a **word** for its strength: *very weak, weak, moderately weak,
    medium, moderately strong, strong, very strong* (plus the sign + or −).
-2. Each word is a **triangular fuzzy number**. Example: *moderately strong* = (0.50, 0.67, 0.83).
-3. If several experts answer, their triangles are **averaged**.
-4. The averaged triangle is turned into one number with its **centroid** (centre of gravity).
-   *Moderately strong* → 0.67.
+2. Each word stands for **one strength value** on an evenly spaced scale (steps of 1/6):
+   *weak* = 0.17, *moderately weak* = 0.33, *medium* = 0.50, *moderately strong* = 0.67, *strong* = 0.83.
+3. If several experts answer, their values are **averaged**. Example: *moderately strong* and *strong* → 0.75.
+4. The difference between the highest and the lowest expert value is shown as **disagreement**.
+
+We do not use a triangle per weight word: only one number per arrow enters the map, and averaging triangles and
+then taking their centroid gives exactly the same result as averaging the values. Triangles are used where their
+width matters: for the report's inputs, where they give the plausible range.
 
 This is the standard way FCMs are built in the literature (Kosko; Stylios & Groumpos; Papageorgiou).
 Right now the file `expert_weights.csv` contains **our team's draft** (one column, with a written reason for every
@@ -197,7 +201,7 @@ Because factors influence each other in chains (severity → safety → impact �
 causal chains explicitly and stays explainable; a decision tree needs labelled training data we do not have.
 
 **Where do the weights come from?**
-From linguistic expert ratings, turned into fuzzy numbers, averaged and defuzzified (section 5). We also show they can
+From linguistic expert ratings on a 7-word scale, each word a fixed value, averaged over experts (section 5). We also show they can
 change by ±0.2 without changing the ranking in any important way.
 
 **How is this urban computing?**

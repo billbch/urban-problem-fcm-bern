@@ -89,11 +89,15 @@ for name, t in m.INPUT_TERMS.items():
     axes[0].plot(x, tri(x, *t), label=name.replace("_", " "))
 axes[0].set_title("Input terms (5)"); axes[0].set_xlabel("activation"); axes[0].set_ylabel("membership")
 axes[0].legend(fontsize=7, ncol=2, frameon=False)
-for name, t in m.WEIGHT_TERMS.items():
-    if name != "none":
-        axes[1].plot(x, tri(x, *t), label=name.replace("_", " "))
-axes[1].set_title("Causal-strength terms (7)"); axes[1].set_xlabel("|weight|")
-axes[1].legend(fontsize=6.5, ncol=2, frameon=False)
+terms = [(n, v) for n, v in m.WEIGHT_TERMS.items() if n != "none"]
+axes[1].hlines(0, 0, 1, color=GREY, lw=1)
+for k, (name, v) in enumerate(terms):
+    axes[1].plot(v, 0, "o", color=GREEN, ms=7)
+    up = 1 if k % 2 == 0 else -1
+    axes[1].annotate(f"{name.replace('_', ' ')}\n{v:.2f}", (v, 0), xytext=(0, 18 * up), textcoords="offset points",
+                     ha="center", va="bottom" if up > 0 else "top", fontsize=7)
+axes[1].set_ylim(-1, 1); axes[1].set_yticks([]); axes[1].spines["left"].set_visible(False)
+axes[1].set_title("Causal-strength terms (7): one value each"); axes[1].set_xlabel("|weight|")
 save(fig, "linguistic_terms")
 
 # 3. Ranking --------------------------------------------------------------------

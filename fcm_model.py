@@ -3,9 +3,9 @@
 Pipeline
 --------
 1. Weight elicitation  : each expert rates every causal link with a linguistic
-   term ("weak", "strong", ...). Terms are triangular fuzzy numbers (TFN);
-   the experts' TFNs are averaged and defuzzified with the centroid
-   (Stylios & Groumpos 2004; Papageorgiou et al.).
+   term ("weak", "strong", ...) on a 7-term scale. Each term stands for one
+   strength value; the experts' values are averaged into the weight
+   (linguistic elicitation as in Stylios & Groumpos 2004).
 2. Input fuzzification : a report gives four linguistic assessments
    (Severity, Deterioration, Population_Exposure, Workaround_Availability).
    Each term is a TFN; its centroid is the activation, its bounds give an
@@ -48,16 +48,19 @@ INPUTS = ["Severity", "Deterioration", "Population_Exposure", "Workaround_Availa
 OUTPUT = "Response_Urgency"
 
 # ---------------------------------------------------------------- linguistic scales
-# Causal strength of a link (magnitude, sign is stored separately). 7-term scale.
+# Causal strength of a link (magnitude, sign is stored separately). 7-term scale,
+# one value per term, evenly spaced in steps of 1/6. A triangle per term would add
+# nothing here: only one number per link enters the map, and averaging triangles
+# and then taking the centroid equals averaging the values directly.
 WEIGHT_TERMS = {
-    "none": (0.0, 0.0, 0.0),
-    "very_weak": (0.0, 0.0, 0.17),
-    "weak": (0.0, 0.17, 0.33),
-    "moderately_weak": (0.17, 0.33, 0.50),
-    "medium": (0.33, 0.50, 0.67),
-    "moderately_strong": (0.50, 0.67, 0.83),
-    "strong": (0.67, 0.83, 1.0),
-    "very_strong": (0.83, 1.0, 1.0),
+    "none": 0.0,
+    "very_weak": 0.06,
+    "weak": 1 / 6,
+    "moderately_weak": 2 / 6,
+    "medium": 3 / 6,
+    "moderately_strong": 4 / 6,
+    "strong": 5 / 6,
+    "very_strong": 0.94,
 }
 # Level of an input concept. 5-term scale.
 INPUT_TERMS = {
@@ -104,18 +107,17 @@ def expert_columns(df: pd.DataFrame) -> list[str]:
 
 
 def aggregate_weights(df: pd.DataFrame) -> pd.DataFrame:
-    """Average the experts' TFNs per link and defuzzify (centroid)."""
+    """Average the experts' strength values per link; disagreement = max - min."""
     experts = expert_columns(df)
     rows = []
     for _, r in df.iterrows():
-        tfns = np.array([WEIGHT_TERMS[r[e]] for e in experts if pd.notna(r[e])])
-        agg = tfns.mean(axis=0)
-        crisp = centroid(agg) * (-1 if str(r["sign"]).strip() == "-" else 1)
-        spread = (tfns.mean(axis=1).max() - tfns.mean(axis=1).min()) if len(tfns) > 1 else 0.0
+        vals = np.array([WEIGHT_TERMS[r[e]] for e in experts if pd.notna(r[e])])
+        weight = vals.mean() * (-1 if str(r["sign"]).strip() == "-" else 1)
+        spread = (vals.max() - vals.min()) if len(vals) > 1 else 0.0
         rows.append({
             "source": r["source"], "target": r["target"], "sign": r["sign"],
-            "n_experts": len(tfns), "tfn": tuple(np.round(agg, 3)),
-            "weight": round(float(crisp), 3), "disagreement": round(float(spread), 3),
+            "n_experts": len(vals),
+            "weight": round(float(weight), 3), "disagreement": round(float(spread), 3),
             "rationale": r.get("rationale", ""),
         })
     return pd.DataFrame(rows)

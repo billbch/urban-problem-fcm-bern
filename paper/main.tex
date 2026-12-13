@@ -45,7 +45,7 @@ artefact that prioritises such reports for the City of Bern. Each report is desc
 terms modelled as triangular fuzzy numbers, enriched with spatial context from OpenStreetMap through a
 small Takagi--Sugeno rule base, and propagated through a Fuzzy Cognitive Map (FCM) of eight causal
 concepts whose output, \term{Response urgency}, is the priority. Causal weights are obtained by
-linguistic expert elicitation, aggregation of fuzzy numbers and centroid defuzzification. During
+linguistic expert elicitation on a seven-term scale, averaged over experts. During
 development we found that the mid-term version of the map ignored two of its inputs; we correct this
 by clamping the observable concepts and using the rescaled Kosko update rule. All three hypotheses we
 test are supported: the final model uses the full priority scale (12--88 out of 100), makes the effect of location explicit (the same defect scores
@@ -287,24 +287,27 @@ can adjust.
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{linguistic_terms}
-\caption{Triangular fuzzy numbers for the input terms (left) and the causal-strength terms used for
-weight elicitation (right).}
+\caption{Triangular fuzzy numbers for the input terms (left) and the value of each causal-strength
+term used for weight elicitation (right).}
 \label{fig:terms}
 \end{figure}
 
 \subsection{Weight elicitation}
 There is no dataset that states how strongly, e.g., severity influences safety risk. Following
 standard FCM practice \cite{stylios2004}, every causal link is rated by each expert with a sign and one of
-seven linguistic strengths (Figure~\ref{fig:terms}, right): \term{very weak} $(0,0,0.17)$, \term{weak}
-$(0,0.17,0.33)$, \term{moderately weak} $(0.17,0.33,0.5)$, \term{medium} $(0.33,0.5,0.67)$,
-\term{moderately strong} $(0.5,0.67,0.83)$, \term{strong} $(0.67,0.83,1)$ and \term{very strong}
-$(0.83,1,1)$. For a link rated by experts $e = 1,\dots,E$ with TFNs $(a_e, b_e, c_e)$, the aggregated
-TFN is the component-wise mean, and the weight is its signed centroid:
+seven linguistic strengths (Figure~\ref{fig:terms}, right). Each strength stands for one value on an
+evenly spaced scale: \term{very weak} $0.06$, \term{weak} $1/6 \approx 0.17$, \term{moderately weak}
+$0.33$, \term{medium} $0.5$, \term{moderately strong} $0.67$, \term{strong} $0.83$ and \term{very
+strong} $0.94$. For a link rated by experts $e = 1,\dots,E$ with values $v_e$, the weight is the signed
+mean
 \begin{equation}
-w = \pm\,\frac{\bar{a} + \bar{b} + \bar{c}}{3}, \qquad
-\bar{a} = \frac{1}{E}\sum_e a_e,\; \bar{b} = \frac{1}{E}\sum_e b_e,\; \bar{c} = \frac{1}{E}\sum_e c_e .
+w = \pm\,\frac{1}{E}\sum_{e=1}^{E} v_e ,
 \end{equation}
-The spread of the experts' centroids is reported as \emph{disagreement}. The structure of the map
+and $\max_e v_e - \min_e v_e$ is reported as \emph{disagreement}. Unlike the inputs, the weights are not
+modelled as triangular fuzzy numbers: only one crisp value per link enters the map, and averaging
+triangles component-wise and then taking the centroid gives exactly the same weight as averaging their
+centroids, so the triangles would add notation without changing any result. Fuzzy numbers are used
+where their width matters, for the inputs, whose $\alpha$-cuts give the plausible range. The structure of the map
 follows our mid-term design; the current ratings are the team's consensus, each with a written
 rationale (Table~\ref{tab:weights}). The procedure is open: further experts, for instance from the
 City of Bern's civil engineering office, can be added as additional columns of a CSV file, and the
@@ -335,7 +338,7 @@ Workaround availability & Residual impact & $-0.50$ & a safe alternative reduces
 Residual impact & Response urgency & $+0.83$ & more remaining impact, more urgency\\
 \bottomrule
 \end{tabularx}
-\caption{Causal links and elicited weights (team consensus, centroid of the linguistic rating).}
+\caption{Causal links and elicited weights (team consensus, value of the linguistic rating).}
 \label{tab:weights}
 \end{table}
 
@@ -556,7 +559,7 @@ O2 Causal, transparent reasoning & FCM with eight named concepts and explicit we
   15--25 iterations; worked example explains a score\\
 O3 Spatial context & OpenStreetMap features and a Takagi--Sugeno rule base for exposure &
   E3: the same defect scores 29 to 77 depending only on exposure\\
-O4 Justified, robust weights & Linguistic elicitation, TFN aggregation, centroid; open CSV for more experts &
+O4 Justified, robust weights & Linguistic elicitation on a seven-term scale, mean over experts; open CSV for more experts &
   E4: mean Spearman $\rho = 0.98$ ($\pm0.10$) and $0.97$ ($\pm0.20$)\\
 O5 Usability & Web prototype with map, queue, weight editor and documentation &
   E5: used by the authors to enter, compare and re-weight reports; no external user test yet\\
