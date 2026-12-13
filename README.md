@@ -2,6 +2,8 @@
 
 Seminar of Urban Computing AS2026.
 
+**Live app:** https://billbch.github.io/urban-problem-fcm-bern/ (runs in your browser; the first load takes ~30–60 s).
+
 **Scientific report (PDF):** [paper/report.pdf](paper/report.pdf) · LaTeX source in `paper/`.
 
 **Final presentation (PDF):** [slides/final_presentation.pdf](slides/final_presentation.pdf)
@@ -14,6 +16,7 @@ Seminar of Urban Computing AS2026.
 | `context.py` | Spatial context: OpenStreetMap features around a location → suggested *Population exposure* (fuzzy Sugeno rules) |
 | `expert_weights.csv` | Linguistic ratings of every causal link. **Add one column per expert**, then re-run |
 | `app.py` | Interactive interface (Streamlit) |
+| `index.html` | Runs `app.py` in the browser with stlite, so GitHub Pages can host the app |
 | `Urban_Problem_Prioritization_FCM_v2.ipynb` | Report notebook: method, fix of v1, ranking, explanation, sensitivity |
 
 ## Run
