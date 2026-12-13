@@ -1,0 +1,190 @@
+{
+ "ranking": [
+  {
+   "report": "Water leak, Breitenrain",
+   "score": 82.2,
+   "low": 68.8,
+   "high": 87.0,
+   "level": "Very high",
+   "iterations": 19
+  },
+  {
+   "report": "Pothole with no way around, Bolligen",
+   "score": 82.0,
+   "low": 71.1,
+   "high": 86.5,
+   "level": "Very high",
+   "iterations": 18
+  },
+  {
+   "report": "Blocked sidewalk near school, Länggasse",
+   "score": 78.2,
+   "low": 68.7,
+   "high": 83.5,
+   "level": "Very high",
+   "iterations": 20
+  },
+  {
+   "report": "Overflowing bin, Bundesplatz",
+   "score": 48.8,
+   "low": 26.9,
+   "high": 73.8,
+   "level": "Medium",
+   "iterations": 25
+  },
+  {
+   "report": "Broken streetlight, quiet street in Bümpliz",
+   "score": 27.7,
+   "low": 16.1,
+   "high": 60.0,
+   "level": "Low",
+   "iterations": 23
+  },
+  {
+   "report": "Overgrown hedge on footpath, Bethlehem",
+   "score": 20.3,
+   "low": 15.5,
+   "high": 32.3,
+   "level": "Very low",
+   "iterations": 15
+  }
+ ],
+ "v1_range": [
+  62.6,
+  62.6
+ ],
+ "v2_range": [
+  14.4,
+  85.6
+ ],
+ "extremes": [
+  88.2,
+  11.8
+ ],
+ "sensitivity": {
+  "0.10": {
+   "mean_rho": 0.979,
+   "min_rho": 0.829,
+   "identical_share": 0.644,
+   "same_rank_share": {
+    "Pothole with no way around, Bolligen": 0.644,
+    "Overflowing bin, Bundesplatz": 1.0,
+    "Broken streetlight, quiet street in Bümpliz": 1.0,
+    "Blocked sidewalk near school, Länggasse": 0.998,
+    "Water leak, Breitenrain": 0.644,
+    "Overgrown hedge on footpath, Bethlehem": 1.0
+   }
+  },
+  "0.20": {
+   "mean_rho": 0.967,
+   "min_rho": 0.771,
+   "identical_share": 0.59,
+   "same_rank_share": {
+    "Pothole with no way around, Bolligen": 0.606,
+    "Overflowing bin, Bundesplatz": 0.982,
+    "Broken streetlight, quiet street in Bümpliz": 0.982,
+    "Blocked sidewalk near school, Länggasse": 0.926,
+    "Water leak, Breitenrain": 0.596,
+    "Overgrown hedge on footpath, Bethlehem": 1.0
+   }
+  }
+ },
+ "location_effect": {
+  "very_low": 29.4,
+  "low": 38.9,
+  "medium": 59.8,
+  "high": 72.7,
+  "very_high": 77.0
+ },
+ "worked_example": {
+  "final": {
+   "Severity": 0.5,
+   "Safety_Risk": 0.64,
+   "Service_Disruption": 0.52,
+   "Population_Exposure": 0.92,
+   "Deterioration": 0.5,
+   "Workaround_Availability": 0.08,
+   "Residual_Public_Impact": 0.87,
+   "Response_Urgency": 0.78
+  },
+  "effects": {
+   "Severity": 0.0,
+   "Deterioration": 0.0,
+   "Workaround_Availability": 3.7,
+   "Population_Exposure": 13.4
+  },
+  "iterations": 20
+ },
+ "edges": [
+  {
+   "source": "Severity",
+   "target": "Safety_Risk",
+   "weight": 0.667
+  },
+  {
+   "source": "Severity",
+   "target": "Service_Disruption",
+   "weight": 0.667
+  },
+  {
+   "source": "Safety_Risk",
+   "target": "Service_Disruption",
+   "weight": 0.167
+  },
+  {
+   "source": "Service_Disruption",
+   "target": "Safety_Risk",
+   "weight": 0.167
+  },
+  {
+   "source": "Safety_Risk",
+   "target": "Residual_Public_Impact",
+   "weight": 0.667
+  },
+  {
+   "source": "Safety_Risk",
+   "target": "Response_Urgency",
+   "weight": 0.333
+  },
+  {
+   "source": "Service_Disruption",
+   "target": "Residual_Public_Impact",
+   "weight": 0.667
+  },
+  {
+   "source": "Population_Exposure",
+   "target": "Safety_Risk",
+   "weight": 0.333
+  },
+  {
+   "source": "Population_Exposure",
+   "target": "Residual_Public_Impact",
+   "weight": 0.667
+  },
+  {
+   "source": "Deterioration",
+   "target": "Severity",
+   "weight": 0.333
+  },
+  {
+   "source": "Deterioration",
+   "target": "Residual_Public_Impact",
+   "weight": 0.333
+  },
+  {
+   "source": "Deterioration",
+   "target": "Response_Urgency",
+   "weight": 0.333
+  },
+  {
+   "source": "Workaround_Availability",
+   "target": "Residual_Public_Impact",
+   "weight": -0.5
+  },
+  {
+   "source": "Residual_Public_Impact",
+   "target": "Response_Urgency",
+   "weight": 0.833
+  }
+ ]
+}
