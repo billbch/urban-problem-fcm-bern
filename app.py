@@ -226,14 +226,27 @@ with tab_model:
         "Add one column per expert to `expert_weights.csv` (or upload it here) — "
         f"allowed terms: `{', '.join(m.WEIGHT_TERMS)}`.")
     up = st.file_uploader("Upload an elicitation CSV", type="csv")
-    if up is not None:
+    if up is not None and (up.name, up.size) != ss.get("uploaded"):
         try:
             el = m.load_elicitation(up)
             ss.elicitation, ss.edges = el, m.aggregate_weights(el)
             ss.W = m.weight_matrix(ss.edges)
-            st.success(f"Loaded {len(m.expert_columns(el))} expert column(s).")
+            ss.uploaded = (up.name, up.size)
+            ss.weights_source = f"{up.name} ({len(m.expert_columns(el))} expert columns)"
+            # The other tabs ran before this upload was read: run the page again so the
+            # score, the queue and the graph all use the new weights.
+            st.rerun()
         except Exception as exc:
             st.error(str(exc))
+    if up is None and ss.get("uploaded"):
+        # Upload removed: go back to the default elicitation file.
+        ss.elicitation = m.load_elicitation()
+        ss.edges = m.aggregate_weights(ss.elicitation)
+        ss.W = m.weight_matrix(ss.edges)
+        ss.uploaded, ss.weights_source = None, None
+        st.rerun()
+    st.info(f"Weights in use: **{ss.get('weights_source') or 'expert_weights.csv (team draft)'}**. "
+            "They apply to every tab: new report, queue and robustness.")
     st.write("**Experts' ratings**")
     st.dataframe(ss.elicitation, hide_index=True, width="stretch")
     st.write("**Aggregated weights** (disagreement = highest minus lowest expert value)")
