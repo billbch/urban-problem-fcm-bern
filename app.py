@@ -311,4 +311,15 @@ with tab_method:
 - Zheng, Y., Capra, L., Wolfson, O. & Yang, H. (2014). Urban computing: concepts, methodologies,
   and applications. *ACM TIST* 5(3).
 - Takagi, T. & Sugeno, M. (1985). Fuzzy identification of systems. *IEEE Trans. SMC* 15(1), 116–132.
+- Finger, M. & Portmann, E. (2016). What are cognitive cities? In E. Portmann & M. Finger (Eds.),
+  *Towards Cognitive Cities* (Studies in Systems, Decision and Control 63). Springer.
+- Kaltenrieder, P., Portmann, E. & Myrach, T. (2015). Fuzzy knowledge representation in cognitive cities.
+  *IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)*.
+- Kaltenrieder, P., Portmann, E., D'Onofrio, S. & Finger, M. (2014). Applying the fuzzy analytical
+  hierarchy process in cognitive cities. *Proc. ICEGOV 2014*. ACM.
+- D'Onofrio, S., Papageorgiou, E. & Portmann, E. (2019). Using fuzzy cognitive maps to arouse learning
+  processes in cities. In E. Portmann, M. E. Tabacchi, R. Seising & A. Habenstein (Eds.),
+  *Designing Cognitive Cities* (Studies in Systems, Decision and Control 176). Springer.
+- Portmann, E., Wilke, G., Terán, L. & D'Onofrio, S. (2026). *Fuzzy Sets and Systems I*
+  (Fuzzy Management Methods). Springer.
 """)
