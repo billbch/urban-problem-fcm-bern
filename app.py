@@ -248,6 +248,9 @@ with tab_model:
         st.rerun()
     st.info(f"Weights in use: **{ss.get('weights_source') or 'expert_weights.csv — 1 expert(s): team_draft'}**. "
             "They apply to every tab: new report, queue and robustness.")
+    if ss.get("uploaded") and len(m.expert_columns(ss.elicitation)) == 1:
+        st.warning("This file has only **one** expert column, so `n_experts` stays 1 and disagreement 0. "
+                   "Add a column per expert (e.g. `expert_A`, `expert_B`) next to `team_draft`.")
     st.write("**Experts' ratings**")
     st.dataframe(ss.elicitation, hide_index=True, width="stretch")
     st.write("**Aggregated weights** (disagreement = highest minus lowest expert value)")

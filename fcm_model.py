@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import io
 import numpy as np
 import pandas as pd
 
@@ -88,12 +89,24 @@ META_COLS = {"source", "target", "sign", "rationale"}
 
 
 def load_elicitation(path=DEFAULT_WEIGHTS_CSV) -> pd.DataFrame:
-    # sep=None sniffs the delimiter: Excel in Spanish/German/French locales saves ";".
-    df = pd.read_csv(path, sep=None, engine="python", encoding="utf-8-sig")
+    # Accept what spreadsheets actually save: ";" or "," separators (sep=None sniffs it),
+    # UTF-8 with or without BOM or Windows-1252, "Source" vs "source", empty trailing
+    # columns, and terms written as "Moderately strong" or "moderately-strong".
+    raw = path.read() if hasattr(path, "read") else open(path, "rb").read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252")
+    df = pd.read_csv(io.StringIO(text), sep=None, engine="python", dtype=str)
     df.columns = [str(c).strip() for c in df.columns]
+    df = df.rename(columns={c: c.lower() for c in df.columns if c.lower() in META_COLS})
+    df = df.loc[:, ~(df.columns.str.startswith("Unnamed") & df.isna().all())]
+    df = df.dropna(how="all")
     for c in df.columns:
-        if df[c].dtype == object:
-            df[c] = df[c].str.strip()
+        df[c] = df[c].str.strip()
+    for col in expert_columns(df):
+        df[col] = (df[col].str.lower().str.replace(r"[\s\-]+", "_", regex=True)
+                   .replace("", np.nan))
     missing = {"source", "target", "sign"} - set(df.columns)
     if missing:
         raise ValueError(f"Elicitation file is missing columns: {missing}")
