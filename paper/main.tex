@@ -65,7 +65,9 @@ to report them: the City of Bern accepts reports with a photo through an online 
 while reports on street lighting are handled by the utility ewb \cite{bernmeldung}; Zurich operates the
 platform \term{Züri wie neu} and publishes its reports as open data \cite{zueriwieneu}. In the
 terminology of urban computing, citizens act as \emph{sensors} of the city \cite{goodchild2007}, and the
-resulting data can be used to improve urban services \cite{zheng2014}.
+resulting data can be used to improve urban services \cite{zheng2014}. The idea of \emph{cognitive
+cities} goes one step further: a city should learn from the experiences and perceptions of its citizens,
+which are often expressed in vague, natural language \cite{finger2016,donofrio2019}.
 
 The volume of reports raises a decision problem: which report should be handled first? Three
 characteristics make this problem hard to solve with a simple score:
@@ -140,16 +142,25 @@ socio-economic groups \cite{clark2013,minkoff2016}, and that data-driven decisio
 volumes can inherit these biases \cite{kontokosta2021}. These works analyse \emph{who} reports; they do
 not propose a transparent method to decide \emph{which} report to handle first.
 
+\paragraph{Cognitive cities.}
+Finger and Portmann describe \emph{cognitive cities} as a step beyond smart cities, in which urban
+governance learns from citizens' knowledge and perceptions \cite{finger2016}. Work in this line uses
+fuzzy methods because such knowledge is imprecise and interconnected: FCMs to represent knowledge about a
+city \cite{kaltenrieder2015} and to support learning processes in cities \cite{donofrio2019}, and the
+fuzzy Analytic Hierarchy Process in a mobile application for citizens \cite{kaltenrieder2014}.
+
 \paragraph{Prioritisation and multi-criteria decision making.}
 Prioritisation is commonly treated as multi-criteria decision making, for example with weighted sums or
 the Analytic Hierarchy Process \cite{saaty1980}. These methods assume that criteria contribute
 independently to the result. In our problem the criteria influence each other (severity raises safety
-risk, which raises impact), which motivates a causal model.
+risk, which raises impact), which motivates a causal model. The fuzzy AHP application of
+Kaltenrieder et al.~\cite{kaltenrieder2014} is the closest to our goal; it weights criteria but, like AHP in general, treats
+them as independent.
 
 \paragraph{Fuzzy sets and computing with words.}
 A fuzzy set assigns each element a degree of membership in $[0,1]$ instead of a binary decision
 \cite{zadeh1965,mukaidono2001}. Computing with words uses such sets to represent and reason with
-linguistic terms like \term{low} or \term{very high} \cite{zadeh1996}. A common representation is the
+linguistic terms like \term{low} or \term{very high} \cite{zadeh1996,portmann2026}. A common representation is the
 \emph{triangular fuzzy number} (TFN) $\tilde{A} = (a, b, c)$ with $a \le b \le c$, whose membership rises
 linearly from $a$ to $b$ and falls from $b$ to $c$. A TFN is turned into a crisp value with the
 centroid $\bar{A} = (a+b+c)/3$; its $\alpha$-cut $[a + \alpha(b-a),\; c - \alpha(c-b)]$ contains all
@@ -178,8 +189,9 @@ first evaluation \cite{nielsen1993,nielsen1990}.
 
 \paragraph{Research gap.}
 We found no work that combines (i) linguistic assessment of citizen reports, (ii) open spatial context,
-and (iii) a causal, explainable model with expert-elicited weights into a priority ranking. Our artefact
-addresses this combination.
+and (iii) a causal, explainable model with expert-elicited weights into a priority ranking. Cognitive-city
+work applies FCMs and fuzzy AHP to cities \cite{kaltenrieder2014,kaltenrieder2015,donofrio2019}, but not to
+ranking individual citizen reports. Our artefact addresses this combination.
 
 % ===========================================================================
 \section{Objectives of the solution}
@@ -398,15 +410,28 @@ The result is mapped to the nearest linguistic term and can always be overridden
 volunteered data whose completeness varies \cite{haklay2010}.
 
 \subsection{Prototype}
-The prototype is a web application written in Python with Streamlit. It has four views: (1) \emph{New
-report}: place a report on the map of Bern, fetch the OpenStreetMap context, choose the problem type,
-adjust the linguistic terms and see the score, range, contributions and the FCM coloured by
-activation; (2) \emph{Priority queue}: ranked reports in a table and on a map, with a sensitivity
-analysis; (3) \emph{Model \& weights}: elicited ratings, aggregated weights, upload of new expert
-ratings and what-if editing of weights; (4) \emph{Method}: documentation and references. The model code
-is shared between the prototype and a Jupyter notebook used for the analyses in this report.
-\todo{Insert a screenshot of the prototype (e.g.\ figures/app.png) with
-\texttt{\textbackslash includegraphics}; link the deployed app if available.}
+The prototype is a web application written in Python with Streamlit. It runs entirely in the browser
+(Streamlit on Pyodide via stlite) and is publicly available at
+\url{https://billbch.github.io/urban-problem-fcm-bern/}; the code is open source \cite{repo}. It has four
+views (Figure~\ref{fig:app}): (1) \emph{New report}: click a location on the map of Bern, which
+immediately infers population exposure from OpenStreetMap; choose the problem type, adjust the
+linguistic terms and see the score, plausible range, level and the contribution of each input;
+(2) \emph{Priority queue}: ranked reports in a table and on a map, with the sensitivity analysis of
+Section~\ref{sec:eval}; (3) \emph{Model \& weights}: the FCM graph, the experts' ratings and the aggregated
+weights with their disagreement; an elicitation file with any number of expert columns can be uploaded
+(also semicolon-separated files saved by spreadsheet software), and the new weights apply at once to
+every view; what-if editing of single weights is also possible; (4) \emph{Method}: documentation and
+references. For Bern, the OpenStreetMap features are stored in an offline copy so that the exposure
+updates without waiting for the Overpass API. The model code is shared between the prototype and a
+Jupyter notebook used for the analyses in this report.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{app}
+\caption{The prototype: a report is placed on the map of Bern, exposure is inferred from OpenStreetMap,
+and the linguistic assessment yields a priority score with its plausible range.}
+\label{fig:app}
+\end{figure}
 
 % ===========================================================================
 \section{Demonstration}

@@ -250,5 +250,13 @@ interactive app.
   *IEEE Transactions on Systems, Man, and Cybernetics*, 15(1), 116–132.
 - Zheng, Y., Capra, L., Wolfson, O. & Yang, H. (2014). Urban computing: concepts, methodologies, and applications.
   *ACM Transactions on Intelligent Systems and Technology*, 5(3).
+- Finger, M. & Portmann, E. (2016). What are cognitive cities? In *Towards Cognitive Cities* (Studies in Systems,
+  Decision and Control 63). Springer.
+- Kaltenrieder, P., Portmann, E. & Myrach, T. (2015). Fuzzy knowledge representation in cognitive cities. *FUZZ-IEEE 2015*.
+- Kaltenrieder, P., Portmann, E., D'Onofrio, S. & Finger, M. (2014). Applying the fuzzy analytical hierarchy process in
+  cognitive cities. *ICEGOV 2014*. ACM.
+- D'Onofrio, S., Papageorgiou, E. & Portmann, E. (2019). Using fuzzy cognitive maps to arouse learning processes in
+  cities. In *Designing Cognitive Cities* (Studies in Systems, Decision and Control 176). Springer.
+- Portmann, E., Wilke, G., Terán, L. & D'Onofrio, S. (2026). *Fuzzy Sets and Systems I*. Springer.
 - OpenStreetMap contributors, data via the Overpass API (ODbL licence).
 - City of Zurich, *Züri wie neu* open data, opendata.swiss.
