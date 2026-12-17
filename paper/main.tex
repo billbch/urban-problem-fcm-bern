@@ -91,12 +91,9 @@ final prototype therefore reads the weights from an elicitation file that any ci
 \paragraph{Why this is necessary.}
 Prioritisation decides which citizens wait and for how long, so it is a question of public service
 quality, not only of efficiency. A public service should be oriented to the needs of the population and
-accessible to all; in smart city terms, prioritising reports belongs to \emph{smart governance}, the
-interaction between administration and citizens \cite{giffinger2007}. Yet in practice priorities are
-set case by case, and the reasoning behind them is rarely made explicit. Research on 311-type reporting
-systems also shows that who reports, and where, is unevenly distributed across a city
-\cite{clark2013,minkoff2016,kontokosta2021}; a transparent model that makes the weight of each factor
-visible is a first step to discussing such effects openly. Finally, Bern does not publish its reports,
+accessible to all. Yet in practice priorities are
+set case by case, and the reasoning behind them is rarely made explicit. A transparent model that makes the weight of each factor visible allows these
+decisions to be discussed openly. Finally, Bern does not publish its reports,
 so a method is needed that works with expert knowledge and open spatial data rather than with large
 labelled datasets.
 
@@ -140,11 +137,8 @@ expert-elicited weights, and (iv) an interactive prototype. The source code is p
 \paragraph{Citizen reporting and urban computing.}
 Urban computing uses data generated in cities to understand and improve them \cite{zheng2014}. Citizen
 reports are a form of volunteered, participatory sensing in which people act as sensors
-\cite{goodchild2007}. Studies of 311 systems in the United States show that such channels support the
-co-production of public services, but that reporting behaviour differs between neighbourhoods and
-socio-economic groups \cite{clark2013,minkoff2016}, and that data-driven decisions built on complaint
-volumes can inherit these biases \cite{kontokosta2021}. These works analyse \emph{who} reports; they do
-not propose a transparent method to decide \emph{which} report to handle first.
+\cite{goodchild2007}. Collecting such reports is well established; deciding transparently \emph{which}
+report to handle first is the step we address.
 
 \paragraph{Cognitive cities.}
 Finger and Portmann describe \emph{cognitive cities} as a step beyond smart cities, in which urban
@@ -155,7 +149,7 @@ fuzzy Analytic Hierarchy Process in a mobile application for citizens \cite{kalt
 
 \paragraph{Prioritisation and multi-criteria decision making.}
 Prioritisation is commonly treated as multi-criteria decision making, for example with weighted sums or
-the Analytic Hierarchy Process \cite{saaty1980}. These methods assume that criteria contribute
+the Analytic Hierarchy Process. These methods assume that criteria contribute
 independently to the result. In our problem the criteria influence each other (severity raises safety
 risk, which raises impact), which motivates a causal model. The fuzzy AHP application of
 Kaltenrieder et al.~\cite{kaltenrieder2014} is the closest to our goal; it weights criteria but, like AHP in general, treats
@@ -163,8 +157,8 @@ them as independent.
 
 \paragraph{Fuzzy sets and computing with words.}
 A fuzzy set assigns each element a degree of membership in $[0,1]$ instead of a binary decision
-\cite{zadeh1965,mukaidono2001}. Computing with words uses such sets to represent and reason with
-linguistic terms like \term{low} or \term{very high} \cite{zadeh1996,portmann2026}. A common representation is the
+\cite{zadeh1965}. Computing with words uses such sets to represent and reason with
+linguistic terms like \term{low} or \term{very high} \cite{zadeh1996}. A common representation is the
 \emph{triangular fuzzy number} (TFN) $\tilde{A} = (a, b, c)$ with $a \le b \le c$, whose membership rises
 linearly from $a$ to $b$ and falls from $b$ to $c$. A TFN is turned into a crisp value with the
 centroid $\bar{A} = (a+b+c)/3$; its $\alpha$-cut $[a + \alpha(b-a),\; c - \alpha(c-b)]$ contains all
@@ -175,8 +169,8 @@ An FCM \cite{kosko1986} is a directed graph of concepts $C_1,\dots,C_n$ with act
 and causal weights $w_{ji} \in [-1,1]$ (positive: $C_j$ increases $C_i$; negative: it decreases it).
 Starting from an initial state, activations are updated iteratively until they converge. FCMs are
 widely used for decision support because they are easy to explain and can be built from expert
-knowledge when data are scarce \cite{stylios2004,papageorgiou2013review}. Weights are typically elicited
-from experts as linguistic terms, aggregated and defuzzified \cite{stylios2004}, and update rules that
+knowledge when data are scarce. Weights are typically elicited from experts as linguistic terms and
+aggregated, and update rules that
 avoid saturation, such as the rescaled Kosko rule, have been proposed \cite{papageorgiou2011}.
 
 \paragraph{Takagi--Sugeno inference.}
@@ -186,10 +180,8 @@ weighted average $y = \sum_k \tau_k z_k / \sum_k \tau_k$.
 
 \paragraph{Design science research and evaluation.}
 Design science research creates and evaluates artefacts that solve practical problems while contributing
-knowledge \cite{hevner2004,peffers2007,kuechler2008}. The artefact must be evaluated for utility, quality
-and efficacy \cite{hevner2004}. For interactive artefacts, discount usability methods, a think-aloud test
-with about five users and a heuristic evaluation against established guidelines, are an efficient
-first evaluation \cite{nielsen1993,nielsen1990}.
+knowledge \cite{hevner2004,kuechler2008}. The artefact must be evaluated for utility, quality and
+efficacy \cite{hevner2004}.
 
 \paragraph{Research gap.}
 We found no work that combines (i) linguistic assessment of citizen reports, (ii) open spatial context,
@@ -311,7 +303,7 @@ term used for weight elicitation (right).}
 \subsection{Weight elicitation}
 \label{sec:weights}
 There is no dataset that states how strongly, e.g., severity influences safety risk. Following
-standard FCM practice \cite{stylios2004}, every causal link is rated by each expert with a sign and one of
+standard FCM practice, every causal link is rated by each expert with a sign and one of
 seven linguistic strengths (Figure~\ref{fig:terms}, right). Each strength stands for one value on an
 evenly spaced scale: \term{very weak} $0.06$, \term{weak} $1/6 \approx 0.17$, \term{moderately weak}
 $0.33$, \term{medium} $0.5$, \term{moderately strong} $0.67$, \term{strong} $0.83$ and \term{very
@@ -415,7 +407,7 @@ $\mu_{\text{busy}}$ (linear between $0.3$ and $0.9$), four zero-order Sugeno rul
         $= 0.25$ (\term{low}).
 \end{enumerate}
 The result is mapped to the nearest linguistic term and can always be overridden, since OpenStreetMap is
-volunteered data whose completeness varies \cite{haklay2010}.
+volunteered data whose completeness varies.
 
 \subsection{Prototype}
 The prototype is a web application written in Python with Streamlit. It runs entirely in the browser
@@ -533,7 +525,7 @@ which is the central urban-computing argument of the artefact. \textbf{H2 is sup
 \paragraph{E4 -- Robustness to the weights (H3, O4).}
 Because the weights are judgements, we perturbed every non-zero weight independently by a uniform random
 amount in $[-\delta, +\delta]$ and re-ranked the six scenarios, 500 times per $\delta$, measuring rank
-agreement with Spearman's $\rho$ \cite{spearman1904} (Figure~\ref{fig:sens}). For $\delta = 0.10$ the mean
+agreement with Spearman's $\rho$ (Figure~\ref{fig:sens}). For $\delta = 0.10$ the mean
 $\rho$ is $0.979$ (minimum $0.829$) and the ranking is identical in 64\% of the runs; for $\delta = 0.20$
 the mean is $0.967$ (minimum $0.771$). Almost all changes are swaps between the two top reports, whose
 scores differ by only $0.2$ points; the three low-priority reports keep their rank in at least 98\% of the
@@ -565,8 +557,8 @@ different locations in Bern and change the expert weights, also by uploading eli
 programming. It was not tested with citizens, city staff or other external users. Our evaluation is
 therefore experimental (E1--E4), checking the behaviour of the model, rather than a user study. A
 think-aloud test with about five participants, each completing three tasks (enter a report, compare two
-locations, change a weight), and a heuristic evaluation against Nielsen's heuristics
-\cite{nielsen1993,nielsen1990} remain future work.
+locations, change a weight), and a heuristic evaluation against Nielsen's usability
+heuristics remain future work.
 
 % ===========================================================================
 \section{Discussion and limitations}
@@ -610,7 +602,7 @@ Several limitations remain:
         resolution times, if closing dates are available.
   \item \textbf{Synthetic scenarios.} The demonstration uses illustrative reports, not real cases.
   \item \textbf{No user study.} The prototype was only tested by the team, not by citizens or city staff.
-  \item \textbf{Data quality.} OpenStreetMap coverage is good in Bern but not complete \cite{haklay2010};
+  \item \textbf{Data quality.} OpenStreetMap coverage is good in Bern but not complete;
         the offline copy has to be refreshed from time to time, and outside Bern the live Overpass
         service is sometimes overloaded, in which case exposure is set manually.
   \item \textbf{Double counting.} Safety risk influences urgency both directly and through residual
