@@ -82,7 +82,11 @@ characteristics make this problem hard to solve with a simple score:
 During our mid-term presentation we illustrated this with citizen statements such as ``A broken pavement
 might seem minor to others, but for my daily trip it is important'' and ``I probably wouldn't think much
 about how reports are prioritised, as long as the city takes care of the problems''.
-\todo{Summarise the feedback received at the mid-term presentation and how it changed the project.}
+The approach was accepted at the mid-term presentation without requests for changes. The main remark
+was that the weights should be set by experts of the city where the model is used: they decide how
+much each factor matters for the urgency, and this importance can differ from one city to another. The
+final prototype therefore reads the weights from an elicitation file that any city can fill in
+(Section~\ref{sec:weights}).
 
 \paragraph{Why this is necessary.}
 Prioritisation decides which citizens wait and for how long, so it is a question of public service
@@ -305,6 +309,7 @@ term used for weight elicitation (right).}
 \end{figure}
 
 \subsection{Weight elicitation}
+\label{sec:weights}
 There is no dataset that states how strongly, e.g., severity influences safety risk. Following
 standard FCM practice \cite{stylios2004}, every causal link is rated by each expert with a sign and one of
 seven linguistic strengths (Figure~\ref{fig:terms}, right). Each strength stands for one value on an
@@ -324,8 +329,11 @@ follows our mid-term design; the current ratings are the team's consensus, each 
 rationale (Table~\ref{tab:weights}). The procedure is open: further experts, for instance from the
 City of Bern's civil engineering office, can be added as additional columns of a CSV file, and the
 weights are recomputed automatically.
-\todo{If more people rate the links before submission (each of us separately, the lecturer, a city
-employee), report their number and the disagreement here.}
+The weights in this report are therefore a starting point, not the weights of the City of Bern: a city
+that adopts the model would replace them with its own experts' ratings, which changes the relative
+importance of the factors and thus the urgency. The repository includes an example file with three
+rating columns (the team draft and two hypothetical experts) that shows how several ratings are
+averaged and how their disagreement is reported.
 
 \begin{table}[ht]
 \centering
