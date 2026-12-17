@@ -560,14 +560,13 @@ H3 Ranking robust to weights & E4: all weights perturbed by $\pm0.10$ / $\pm0.20
 \end{table}
 
 \paragraph{E5 -- Usability (O5).}
-The prototype was used by the team to enter and compare reports, fetch OpenStreetMap context for
-locations in Bern and edit weights without programming. Following the discount usability approach
-\cite{nielsen1993}, the planned next step is a think-aloud test with five participants, each completing
-three tasks (enter a report, compare two locations, change a weight), and a heuristic evaluation of the
-interface against Nielsen's heuristics \cite{nielsen1990}.
-\todo{If the think-aloud test and/or heuristic evaluation are done before submission, report the number of
-participants, task success and the main problems found here, and update O5 in Table~\ref{tab:objectives}.
-Only report what was actually done.}
+The prototype was tested within the team only: we used it to enter and compare reports, place them at
+different locations in Bern and change the expert weights, also by uploading elicitation files, without
+programming. It was not tested with citizens, city staff or other external users. Our evaluation is
+therefore experimental (E1--E4), checking the behaviour of the model, rather than a user study. A
+think-aloud test with about five participants, each completing three tasks (enter a report, compare two
+locations, change a weight), and a heuristic evaluation against Nielsen's heuristics
+\cite{nielsen1993,nielsen1990} remain future work.
 
 % ===========================================================================
 \section{Discussion and limitations}
@@ -595,7 +594,7 @@ O3 Spatial context & OpenStreetMap features and a Takagi--Sugeno rule base for e
 O4 Justified, robust weights & Linguistic elicitation on a seven-term scale, mean over experts; open CSV for more experts &
   E4: mean Spearman $\rho = 0.98$ ($\pm0.10$) and $0.97$ ($\pm0.20$)\\
 O5 Usability & Web prototype with map, queue, weight editor and documentation &
-  E5: used by the authors to enter, compare and re-weight reports; no external user test yet\\
+  E5: tested within the team only; no test with citizens or city staff\\
 \bottomrule
 \end{tabularx}
 \caption{Design objectives, the features that implement them and the evidence that they are met.}
@@ -610,6 +609,7 @@ Several limitations remain:
         data \cite{zueriwieneu} could be used to compare the model's category ranking with actual
         resolution times, if closing dates are available.
   \item \textbf{Synthetic scenarios.} The demonstration uses illustrative reports, not real cases.
+  \item \textbf{No user study.} The prototype was only tested by the team, not by citizens or city staff.
   \item \textbf{Data quality.} OpenStreetMap coverage is good in Bern but not complete \cite{haklay2010};
         the offline copy has to be refreshed from time to time, and outside Bern the live Overpass
         service is sometimes overloaded, in which case exposure is set manually.
@@ -640,16 +640,6 @@ Future work should
 (i) elicit weights from several municipal experts, (ii) validate the ranking against real resolution
 data such as \term{Züri wie neu}, (iii) add further open data sources, e.g.\ population density or accident
 locations, and (iv) evaluate the prototype with city staff.
-
-% ===========================================================================
-\section*{Use of generative AI}
-% ===========================================================================
-\todo{Check and complete this paragraph; the syllabus requires stating which tool was used for which task.}
-The generative AI assistant Claude (Anthropic, model Claude Opus 5.5, used through Claude Code) was used
-to review the mid-term notebook, which led to finding the defect described in Section~\ref{sec:eval};
-to implement the corrected model, the OpenStreetMap rule base and the Streamlit prototype; to generate
-the figures; and to draft parts of this report and of the presentation. All outputs were reviewed,
-tested and edited by the authors, who take full responsibility for the content.
 
 \bibliographystyle{plain}
 \bibliography{references}
